@@ -119,7 +119,8 @@
     const dx = narrow ? .56 : .98, dz = narrow ? .2 : .24;
     books.forEach(b => b.group.position.set((b.i - (N - 1) / 2) * -dx + (narrow ? .1 : .15), 0, ((N - 1) / 2 - b.i) * dz));
     camera.aspect = W / H; camera.fov = narrow ? 31 : 19.5;
-    camera.position.set(narrow ? 1.5 : 2.1, 1.1, narrow ? 8.2 : 7.6 * Math.max(1, 2.15 / (W / H))); camera.lookAt(0, narrow ? .05 : -.15, 0);
+    const zs = Math.max(1, N / 5);
+    camera.position.set(narrow ? 1.5 : 2.1, 1.1, narrow ? 8.2 * zs : 7.6 * zs * Math.max(1, 2.15 / (W / H))); camera.lookAt(0, narrow ? .05 : -.15, 0);
     camera.updateProjectionMatrix();
   }
   layout();
