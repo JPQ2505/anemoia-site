@@ -16,7 +16,7 @@
 
   const MOON = 'M654.8 692.4A393.2 393.2 0 1 1 237.3 36.4A390.2 390.2 0 0 0 654.8 692.4ZM404.8 15A395.2 395.2 0 0 1 780.9 528.9A455.1 455.1 0 0 0 404.8 15Z';
   const CREAM = '#E2DCD0', GREEN = '#003528', MOSS = '#4A6349', SAGE = '#A9B79C';
-  const THEMES = [[CREAM, GREEN], [MOSS, CREAM], [SAGE, GREEN], [CREAM, GREEN], [MOSS, CREAM]];
+  const THEMES = [[CREAM, GREEN], [MOSS, CREAM], [SAGE, GREEN], [CREAM, GREEN], [MOSS, CREAM], [SAGE, GREEN]];
 
   const areas = rows.map((r, i) => ({
     href: r.getAttribute('href'), icon: r.dataset.icon,
