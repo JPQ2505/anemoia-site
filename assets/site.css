@@ -252,3 +252,4 @@ header nav a.lang{letter-spacing:.14em;font-size:12px;padding-left:clamp(14px,1.
 
 .photo{background:linear-gradient(180deg,rgba(0,53,40,.80),rgba(0,53,40,.90)),var(--bg) center/cover no-repeat,var(--green)}
 #hero .stick.photo{background:linear-gradient(90deg,rgba(0,53,40,.86) 0%,rgba(0,53,40,.62) 60%,rgba(0,53,40,.72) 100%),var(--bg) center/cover no-repeat,var(--green)}
+.moss.photo{background:linear-gradient(180deg,rgba(74,99,73,.88),rgba(74,99,73,.94)),var(--bg) center/cover no-repeat,var(--moss)}
