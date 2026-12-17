@@ -230,7 +230,6 @@ section{padding:clamp(80px,10vw,150px) var(--pad)}
 .base .fine a{opacity:.7;transition:opacity .25s}
 .base .fine a:hover{opacity:1}
 @media (max-width:820px),(orientation:portrait){.base .fine{align-items:flex-start;text-align:left}}
-#contact{padding-bottom:88px}
 
 header nav a.lang{letter-spacing:.14em;font-size:12px;padding-left:clamp(14px,1.6vw,22px);border-left:1px solid var(--line-l);border-bottom:0}
 @media (max-width:820px),(orientation:portrait){header nav a.lang{padding-left:0;border-left:0;font-size:14px}}
