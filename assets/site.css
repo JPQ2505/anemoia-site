@@ -249,3 +249,6 @@ header nav a.lang{letter-spacing:.14em;font-size:12px;padding-left:clamp(14px,1.
 .cal iframe{display:block;width:100%;height:720px;border:0}
 .cpage .big{margin-top:clamp(40px,5vw,72px)}
 @media (max-width:820px),(orientation:portrait){.cal iframe{height:1040px}}
+
+.photo{background:linear-gradient(180deg,rgba(0,53,40,.80),rgba(0,53,40,.90)),var(--bg) center/cover no-repeat,var(--green)}
+#hero .stick.photo{background:linear-gradient(90deg,rgba(0,53,40,.86) 0%,rgba(0,53,40,.62) 60%,rgba(0,53,40,.72) 100%),var(--bg) center/cover no-repeat,var(--green)}
