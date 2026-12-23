@@ -8,7 +8,7 @@
    If left empty, the buttons scroll to the contact section instead.
    ───────────────────────────────────────────────────────────── */
 // Google Ads conversion for booking clicks: fill in as 'AW-18643513315/<label>' once the label is known.
-const ADS_CONVERSION = '';
+const ADS_CONVERSION = 'AW-18643513315/ZnjRCNu-kdMdEOPf9blF';
 const BOOKING_URL = 'https://calendly.com/jpq-anemoialegal/30min';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -21,7 +21,7 @@ $$('[data-book]').forEach(a => {
   if (BOOKING_URL) { a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; }
   else a.href = '#contact';
   a.addEventListener('click', () => {
-    if (window.gtag && ADS_CONVERSION) gtag('event', 'conversion', { send_to: ADS_CONVERSION });
+    if (window.gtag && ADS_CONVERSION) gtag('event', 'conversion', { send_to: ADS_CONVERSION, value: 1.0, currency: 'USD' });
   });
 });
 
