@@ -3,13 +3,16 @@
 'use strict';
 
 /* ─────────────────────────────────────────────────────────────
-   BOOKING LINK
-   Your scheduling page. Every "Book a consultation" button opens it.
-   If left empty, the buttons scroll to the contact section instead.
+   BOOKING & GOOGLE ADS
+   "Book Consultation" buttons open Calendly in a pop-up on this site.
+   A Google Ads conversion is sent only when Calendly confirms a booking
+   (also from the calendar on the Contact page). Email and phone clicks
+   are sent as a separate, secondary "Contact" conversion.
    ───────────────────────────────────────────────────────────── */
-// Google Ads conversion for booking clicks: fill in as 'AW-18643513315/<label>' once the label is known.
-const ADS_CONVERSION = 'AW-18643513315/ZnjRCNu-kdMdEOPf9blF';
 const BOOKING_URL = 'https://calendly.com/jpq-anemoialegal/30min';
+const ADS_BOOKED = 'AW-18643513315/ZnjRCNu-kdMdEOPf9blF';   // "Book appointment"
+const ADS_CONTACT = 'AW-18643513315/Ahm2CKvcitMdEOPf9blF';                                      // "Contact" (email / phone clicks)
+const adsConv = (to, extra) => { if (window.gtag && to) gtag('event', 'conversion', Object.assign({ send_to: to }, extra)); };
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -17,12 +20,45 @@ const smooth = x => x * x * (3 - 2 * x);
 const small = matchMedia('(max-width:820px),(orientation:portrait)');
 const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
+const calURL = () => BOOKING_URL + '?embed_type=PopupText&embed_domain=' + location.hostname +
+  '&hide_gdpr_banner=1&background_color=e2dcd0&text_color=003528&primary_color=003528';
+let pop;
+function openBooking() {
+  if (!pop) {
+    const es = document.documentElement.lang === 'es';
+    pop = document.createElement('div');
+    pop.className = 'bookpop';
+    pop.innerHTML = '<div class="bp-box" role="dialog" aria-modal="true" aria-label="' + (es ? 'Agendar Consulta' : 'Book Consultation') +
+      '"><button class="bp-x" type="button">' + (es ? 'Cerrar' : 'Close') + '</button><iframe title="Calendly"></iframe></div>';
+    pop.addEventListener('click', e => { if (e.target === pop || e.target.classList.contains('bp-x')) closeBooking(); });
+    document.body.appendChild(pop);
+  }
+  const f = pop.querySelector('iframe');
+  if (!f.src) f.src = calURL();
+  pop.classList.add('on'); document.documentElement.classList.add('noscroll');
+  pop.querySelector('.bp-x').focus();
+}
+function closeBooking() {
+  if (!pop) return;
+  pop.classList.toggle('on', false); document.documentElement.classList.toggle('noscroll', false);
+}
+addEventListener('keydown', e => { if (e.key === 'Escape') closeBooking(); });
+
 $$('[data-book]').forEach(a => {
-  if (BOOKING_URL) { a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; }
-  else a.href = '#contact';
-  a.addEventListener('click', () => {
-    if (window.gtag && ADS_CONVERSION) gtag('event', 'conversion', { send_to: ADS_CONVERSION, value: 1.0, currency: 'USD' });
-  });
+  a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener';          // fallback if scripts are off
+  a.addEventListener('click', e => { e.preventDefault(); openBooking(); });
+});
+
+/* Calendly tells the page when a booking is confirmed */
+addEventListener('message', e => {
+  if (e.origin !== 'https://calendly.com' || !e.data || e.data.event !== 'calendly.event_scheduled') return;
+  adsConv(ADS_BOOKED, { value: 1.0, currency: 'USD' });
+});
+
+/* Email and phone clicks */
+document.addEventListener('click', e => {
+  const l = e.target.closest && e.target.closest('a[href^="mailto:"],a[href^="tel:"]');
+  if (l) adsConv(ADS_CONTACT);
 });
 
 /* mobile menu */
